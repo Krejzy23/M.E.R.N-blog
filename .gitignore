@@ -26,3 +26,5 @@ dist-ssr
 
 .npmrc
 .DS_Store
+
+client/public/

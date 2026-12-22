@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import { Spinner } from "flowbite-react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -76,7 +77,7 @@ export default function PostPage() {
 
       <div
         className="post-content font-mono text-green-300 bg-black/60 border border-cyan-500/20 p-6 mt-10 max-w-sm md:max-w-xl lg:max-w-2xl mx-auto leading-relaxed"
-        dangerouslySetInnerHTML={{ __html: post && post.content }}
+        dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post?.content ?? "") }}
       ></div>
       <div className="max-w-4xl mx-auto w-full">
         <CallToAction />
